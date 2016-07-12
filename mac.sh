@@ -22,6 +22,8 @@ then
 	exit 0
 fi
 
+printf "%s\n${red}User is on a MAC...${end}\n"
+
 cat << "EOF"
 R.A.I.N
 
@@ -50,41 +52,41 @@ fi
 printf "%s\n${mag}Installing Homebrew...${end}\n"
 #/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/uninstall)"
 #/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-printf "%s$(tput setaf 10)Homebrew is now installed!${end}"
+printf "%s$(tput setaf 10)${yel}Homebrew is now installed!${end}"
 
-printf "%s\nChecking for python...\n"
+printf "%s\n${blu}Checking for python...\n"
 if which python > /dev/null 2>&1;
 then
     printf "%s$(tput setaf 10) ${grn}python is already installed, great job!${end}\n"
 else
     # Install Python
-    printf "%s${blu}Downloading and Installing python${end}\n"
+    printf "%s${mag}Downloading and Installing python${end}\n"
     #Installing it...
     brew install python
     #Finished installing
-    printf "%s$(tput setaf 10)python is now installed!${end}\n"
+    printf "%s$(tput setaf 10)${yel}python is now installed!${end}\n"
 fi
 
 # Getting the code
-printf "%s\n${blu}Cloning Git Repo...${end}\n"
+printf "%s\n${mag}Cloning Git Repo...${end}\n"
 cd
 #Going to delete the files if they exist
 rm -rf Samantha
 git clone https://github.com/crazywolf132/Samantha.git
-printf "%s\n$(tput setaf 10)Samantha is now downloaded${end}\n"
+printf "%s\n$(tput setaf 10)${yel}Samantha is now downloaded${end}\n"
 
 # Installing dependencies.
-printf "%s${blu}Cloning Git Python...${end}\n"
+printf "%s${mag}Cloning Git Python...${end}\n"
 cd
 rm -rf GitPython
 git clone https://github.com/gitpython-developers/GitPython.git
 # Done downloading
-printf "%s\n$(tput setaf 10)Git python is now downloaded!${end}\n"
+printf "%s\n$(tput setaf 10)${yel}Git python is now downloaded!${end}\n"
 # Begin install
 cd GitPython
 python setup.py install
 # Finished install
-printf "%s\n$(tput setaf 10)Git python is now installed!${end}\n"
+printf "%s\n$(tput setaf 10)${yel}Git python is now installed!${end}\n"
 # Now removing the remains
 cd ../
 rm -R GitPython
@@ -93,17 +95,19 @@ rm -R GitPython
 cd Samantha
 
 # Download Database
-printf "%s${blu}Grabbing Database$...{end}\n"
+printf "%s${mag}Grabbing Database...${end}\n"
 git clone https://github.com/crazywolf132/Ai-DB
+printf "%s\n$(tput setaf 10)${yel}Database installed and ready to use.${end}\n"
 
 
 # Install package to make Samantha speak
-printf "%s${blu}Installing espeak...${end}\n"
+printf "%s${mag}Installing ESPEAK...${end}\n"
 brew install espeak
+print "%s${yel}ESPEAK now installed.${end}\n"
 
 
-printf "%s${blu}Installing all updates for R.A.I.N...${end}\n"
-printf "%s${yel}This may take a while. Go grab a beer :)${end}\n"
+printf "%s${mag}Installing all updates for R.A.I.N...${end}\n"
+printf "%s${cyn}This may take a while. Go grab a beer :)${end}\n"
 pip install fuzzywuzzy
 pip install jsondb
 pip install jsondatabase
@@ -112,7 +116,7 @@ pip install pymongo
 pip install python-twitter
 pip install textblob
 pip install python-Levenshtein
-
+printf "%s${grn}Dependencies installed!${end}"
 
 # The mirror is now installed, yay!
 cat << "EOF"
